@@ -2985,6 +2985,16 @@ static void SetPartyMonFieldSelectionActions(struct Pokemon *mons, u8 slotId)
         }
     }
 
+    if (sPartyMenuInternal->numActions < 5
+     && !MonKnowsMove(&mons[slotId], MOVE_FLY)
+     && CanMonUseFieldMove(&mons[slotId], FIELD_MOVE_FLY))
+        AppendToList(sPartyMenuInternal->actions, &sPartyMenuInternal->numActions, FIELD_MOVE_FLY + MENU_FIELD_MOVES);
+
+    if (sPartyMenuInternal->numActions < 5
+     && !MonKnowsMove(&mons[slotId], MOVE_FLASH)
+     && CanMonUseFieldMove(&mons[slotId], FIELD_MOVE_FLASH))
+        AppendToList(sPartyMenuInternal->actions, &sPartyMenuInternal->numActions, FIELD_MOVE_FLASH + MENU_FIELD_MOVES);
+
     if (!InBattlePike())
     {
         if (GetMonData(&mons[1], MON_DATA_SPECIES) != SPECIES_NONE)
