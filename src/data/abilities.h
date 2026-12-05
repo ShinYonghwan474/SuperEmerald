@@ -1666,6 +1666,19 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
         .failsOnImposter = TRUE,
     },
 
+    [ABILITY_BATTLE_BOND_GEN_9] =
+    {
+        .name = _("Battle Bond Gen 9"),
+        .description = COMPOUND_STRING("Boosts Attack, Sp. Atk, and Speed after a KO."),
+        .aiRating = 6,
+        .cantBeCopied = TRUE,
+        .cantBeSwapped = TRUE,
+        .cantBeTraced = TRUE,
+        .cantBeSuppressed = TRUE,
+        .cantBeOverwritten = TRUE,
+        .failsOnImposter = TRUE,
+    },
+
     [ABILITY_POWER_CONSTRUCT] =
     {
         .name = _("Power Construct"),
