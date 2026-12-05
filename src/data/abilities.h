@@ -1669,7 +1669,7 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
     [ABILITY_BATTLE_BOND_GEN_9] =
     {
         .name = _("Battle Bond 9"),
-        .description = COMPOUND_STRING("Boosts Attack, Sp. Atk, and Speed after a KO."),
+        .description = COMPOUND_STRING("Raises Atk, Sp. Atk & Speed after a KO."),
         .aiRating = 6,
         .cantBeCopied = TRUE,
         .cantBeSwapped = TRUE,
