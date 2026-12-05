@@ -4537,6 +4537,9 @@ u32 AbilityBattleEffects(enum AbilityEffect caseID, enum BattlerId battler, enum
                 if (GetBattlerPartyState(battler)->battleBondBoost || gBattleMons[battler].species != SPECIES_GRENINJA)
                     break;
 
+                // Gen 9 Battle Bond can activate only once per battle, even if all stats are maxed.
+                GetBattlerPartyState(battler)->battleBondBoost = TRUE;
+
                 if (CompareStat(battler, STAT_ATK, MAX_STAT_STAGE, CMP_LESS_THAN, ability))
                     SetStatChange(battler, STAT_ATK, 1);
                 if (CompareStat(battler, STAT_SPATK, MAX_STAT_STAGE, CMP_LESS_THAN, ability))
@@ -4549,7 +4552,6 @@ u32 AbilityBattleEffects(enum AbilityEffect caseID, enum BattlerId battler, enum
                     gLastUsedAbility = ability;
                     gEffectBattler = gBattlerAbility = battler;
 
-                    GetBattlerPartyState(battler)->battleBondBoost = TRUE;
                     BattleScriptCall(BattleScript_AbilityStatChange);
                     effect = TRUE;
                 }
